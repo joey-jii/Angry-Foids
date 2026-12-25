@@ -24,13 +24,13 @@ nav img{width:100%}
 <script src="../Scripts/audio.js"></script>
 <script src="../Scripts/scenery.js"></script>
 <script src="../Scripts/particles.js"></script>
-<script src="../Scripts/levels.js"></script>
+<script src="../Scripts/Levels.js"></script>
 <script>
 (() => {
   const n = Math.min(50, Math.max(1, parseInt(new URLSearchParams(location.search).get('level'), 10) || 1));
   window.__REQUESTED_LEVEL = n;
   if (n === 1) {
-    document.write('<script src="../Levels/Level1.js"><\/script>');
+    document.write('<script src="../Levels/level1.js"><\/script>');
   }
 })();
 </script>
