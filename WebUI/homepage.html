@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>ANGRY FOIDS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;min-height:100svh;overflow:hidden;background:#090003;color: #FFFF00;;font-family:Arial,sans-serif}
+#background{position:fixed;inset:0;background:
+ radial-gradient(ellipse 30% 75% at 17% 70%,rgba(255,45,45,.28),transparent 70%),
+ radial-gradient(ellipse 30% 75% at 83% 70%,rgba(255,45,45,.28),transparent 70%),
+ radial-gradient(ellipse 80% 55% at 50% 0,rgba(180,0,0,.4),transparent 75%),
+ linear-gradient(transparent 76%,#2a0408 90%,#090003)}
+.fog{position:fixed;width:300%;height:300%;background:radial-gradient(circle,rgba(255,255,255,.035),transparent 60%);animation:fog 40s linear infinite alternate;pointer-events:none}
+@keyframes fog{to{transform:translateX(-35%)}}
+.drip{position:fixed;top:0;width:5px;border-radius:0 0 5px 5px;background:#7a0008;opacity:.5;animation:drip 7s ease-in infinite alternate;pointer-events:none}
+@keyframes drip{from{height:0}to{height:90px}}
+.title{position:absolute;z-index:2;top:20vh;width:100%;text-align:center;font:400 clamp(52px,9vw,128px)/1 'Creepster',cursive;letter-spacing:.06em;color:#ff2a2a;text-shadow:0 4px 0 #4a0004,0 0 18px #c00,0 0 55px #900}
+.left,.right{position:absolute;bottom:3vh;width:30vw;object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 18px rgba(255,40,40,.55));animation:float 5s ease-in-out infinite}
+.left{left:3vw;height:74vh}
+.right{right:3vw;height:72vh;animation-delay:-2.5s}
+@keyframes float{50%{transform:translateY(-10px)}}
+.center{position:absolute;z-index:2;left:50%;top:58%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:28px}
+button{cursor:pointer;color:#fff;transition:transform .2s,box-shadow .2s}
+button:hover{transform:scale(1.06)}
+button:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.play{min-width:260px;padding:14px 40px;border-radius:60px;border:3px solid #ff7a7a;background:linear-gradient(#e51b23,#6b0006);font:400 52px 'Creepster',cursive;letter-spacing:.14em;box-shadow:0 7px 0 #350003,0 0 40px rgba(255,0,0,.55)}
+
+@media (max-aspect-ratio:4/5){
+ .title{top:22vh;font-size:15vw;line-height:1.05}
+ .center{top:36%;gap:16px}
+ .play{min-width:210px;font-size:40px}
+ .left,.right{width:48vw;height:46vh;bottom:2vh}
+ .left{left:1vw}.right{right:1vw}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+</head>
+
+<body>
+
+<div id="background"></div>
+
+<div class="fog"></div>
+
+<div class="fog" style="animation-duration:55s;"></div>
+
+<h1 class="title">ANGRY FOIDS</h1>
+
+<img class="left" src="assets/images/queen1.webp" alt="Red-haired queen pointing and winking">
+
+<img class="right" src="assets/images/queen2.webp" alt="Queen with glasses holding a red heart">
+
+<div class="center">
+
+<button class="play" id="playBtn">
+
+PLAY
+
+</button>
+
+
+
+</div>
+
+
+
+<script>
+
+// BLOOD DRIPS
+
+for(let i=0;i<35;i++){
+
+const d=document.createElement("div");
+
+d.className="drip";
+
+d.style.left=Math.random()*100+"vw";
+
+d.style.animationDelay=Math.random()*5+"s";
+
+d.style.height=Math.random()*120+"px";
+
+document.body.appendChild(d);
+
+}
+
+// PLAY BUTTON
+
+document.getElementById("playBtn").onclick=function(){
+
+window.location.href="level-select.html";
+
+}
+
+</script>
+s
+</body>
+</html>

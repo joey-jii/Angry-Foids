@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Slay Queens - Level Select</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="level-select.css">
+</head>
+<body>
+  <!-- Background layers (placeholders: swap for your art in the CSS) -->
+  <div class="sky" aria-hidden="true">
+    <div class="moon"></div>
+    <div class="mountains" id="mountains"></div>
+  </div>
+
+  <header class="top-bar">
+    <button class="icon-btn" id="homeBtn" aria-label="Home">
+      <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M6 10v10h4v-6h4v6h4V10"/></svg>
+    </button>
+    <h1>Level Select</h1>
+    <button class="icon-btn" id="settingsBtn" aria-label="Settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>
+    </button>
+  </header>
+
+  <!-- Scrolling map: JS fills the road, decorations and nodes -->
+  <main id="map" tabindex="0" aria-label="Level map">
+    <div id="world">
+      <svg id="scenery" aria-hidden="true"></svg>
+      <div id="nodes"></div>
+    </div>
+  </main>
+
+  <div class="fog" aria-hidden="true"></div>
+
+  <!-- Atmospheric horror overlay: decorative only, so it never blocks the level map. -->
+  <div class="horror-atmosphere" aria-hidden="true">
+    <img class="horror-character horror-character--pink"
+         src="Furious Crying Pink-Haired Meme Girl-Photoroom.webp"
+         alt="">
+    <img class="horror-character horror-character--blue"
+         src="Creepy Tired Girl Meme Sketch-Photoroom.webp"
+         alt="">
+    <div class="horror-quote">ALL MEN MUST DIE</div>
+  </div>
+
+  <style>
+    .horror-atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      overflow: hidden;
+      pointer-events: none;
+      isolation: isolate;
+    }
+
+    .horror-character {
+      position: absolute;
+      width: clamp(113px, 14.33vw, 253px);
+      height: 31.33vh;
+      object-fit: contain;
+      opacity: 1;
+      filter: saturate(.78) contrast(1.12);
+      will-change: transform;
+      user-select: none;
+    }
+
+    /* Pink image: upper-left corner. */
+    .horror-character--pink {
+      top: 1vh;
+      left: 1vw;
+      bottom: auto;
+      right: auto;
+      animation: pink-haunt 8s ease-in-out infinite alternate !important;
+    }
+
+    /* Blue image: bottom-right corner. */
+    .horror-character--blue {
+      top: auto;
+      left: auto;
+      right: 1vw;
+      bottom: 1vh;
+      animation: blue-haunt 9s ease-in-out infinite alternate !important;
+    }
+
+    .horror-quote {
+      position: absolute;
+      /* Position it just below the Level Select heading. */
+      top: calc(env(safe-area-inset-top, 0px) + 4.75rem);
+      left: 0;
+      right: 0;
+      width: auto;
+      max-width: 100%;
+      transform: none;
+      translate: 0 0;
+      color: #e8d5d5;
+      font-family: "Pirata One", Georgia, serif;
+      font-size: clamp(2.35rem, 6.4vw, 6.4rem);
+      line-height: 1;
+      letter-spacing: .075em;
+      text-align: center;
+      white-space: nowrap;
+      text-shadow:
+        0 2px 0 #4b090f,
+        0 0 10px rgba(190, 0, 24, .8),
+        0 0 30px rgba(110, 0, 12, .75);
+      animation: quote-drift 5s ease-in-out infinite alternate !important;
+      will-change: transform;
+    }
+
+    @keyframes pink-haunt {
+      from { translate: 0 0; rotate: -2deg; }
+      to   { translate: 55px -38px; rotate: 3deg; }
+    }
+
+    @keyframes blue-haunt {
+      from { translate: 0 0; rotate: 2deg; }
+      to   { translate: -58px -46px; rotate: -3deg; }
+    }
+
+    @keyframes quote-drift {
+      from { translate: 0 0; rotate: -1deg; }
+      to   { translate: 0 0; rotate: 1deg; }
+    }
+
+    @media (max-width: 640px) {
+      .horror-character {
+        width: clamp(100px, 30vw, 180px);
+        height: 24vh;
+        opacity: 1;
+      }
+      .horror-character--pink {
+        top: 1vh;
+        left: 1vw;
+        bottom: auto;
+        right: auto;
+      }
+      .horror-character--blue {
+        top: auto;
+        left: auto;
+        right: 1vw;
+        bottom: 1vh;
+      }
+      .horror-quote {
+        top: calc(env(safe-area-inset-top, 0px) + 4.5rem);
+        font-size: clamp(2rem, 9vw, 3.6rem);
+        white-space: normal;
+      }
+    }
+
+  </style>
+
+
+  <!-- Placeholder decorations, all drawn around a bottom-centre origin -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="skull"><path fill="#cbbfa8" d="M-14-14a14 14 0 1 1 28 0q0 7-6 9v5H-8v-5q-6-2-6-9z"/><path fill="#1b0b0d" d="M-9-17h6v6h-6zM3-17h6v6H3zM-2-9h4v4h-4z"/></g>
+      <g id="bones" stroke="#bfb29b" stroke-width="5" stroke-linecap="round"><path d="M-20-3 18-16M-18-16 20-3"/></g>
+      <g id="grave"><path fill="#554c50" d="M-18 0v-36q0-16 18-18l5 9 13-3v48z"/><path fill="none" stroke="#2a2327" stroke-width="3" d="M0-40v22M-8-33H8M7-48 2-40"/></g>
+      <g id="tree" fill="none" stroke="#140709" stroke-linecap="round"><path stroke-width="10" d="M0 0Q-6-40 3-75"/><path stroke-width="5" d="M-1-40-30-66l-4-20M1-55l28-22 3-20M3-75-9-108M-23-60l-20-3"/></g>
+      <g id="stump"><path fill="#2b1512" d="M-24 0l8-7v-22l8 6 7-11 7 10 10-5V-7l8 7z"/></g>
+      <g id="thorns" fill="none" stroke="#1d0a10" stroke-width="3"><path d="M-30 0Q-10-45 14-8T34-22M-22 0Q8-30 30 0M-12-20l-9-6M2-25l2-11M16-10l8-9M-22-10l-10 0"/></g>
+      <g id="fence" stroke="#341b16" stroke-width="7"><path d="M-30 0v-36M-6 0l4-27M22 0l8-34M-36-24l34 6M8-12l30-8"/></g>
+      <g id="rocks" fill="#453a3d"><path d="M-22 0l6-13 12 2 4 11zM4 0l8-9 11 9z"/></g>
+    </defs>
+  </svg>
+
+  <script src="level-select.js"></script>
+</body>
+</html>

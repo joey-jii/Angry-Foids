@@ -1,0 +1,78 @@
+/* Theme tokens: change these to match your homepage */
+:root {
+  --blood: #7c0f14;
+  --night: #140609;
+  --ember: #ff5a36;
+  --bone: #e6dcc5;
+  --stone: #6d625e;
+  --font: "Pirata One", Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--night); color: var(--bone); font-family: var(--font); }
+
+/* Background */
+.sky { position: fixed; inset: 0; background: linear-gradient(#25030a, var(--blood) 50%, #b22a1d 68%, var(--night) 90%); }
+.moon { position: absolute; top: 13%; right: 12%; width: min(34vmin, 260px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff8a6a, #d32f27 55%, #8d1119);
+  box-shadow: 0 0 80px 20px rgb(255 60 40 / .35); }
+.mountains { position: absolute; inset: auto 0 0; height: 55%; background-repeat: repeat-x; background-size: 800px 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 300' preserveAspectRatio='none'%3E%3Cpath fill='%23190710' d='M0 170 90 80 150 140 260 30 350 150 430 100 520 180 610 50 700 140 800 170V300H0z'/%3E%3C/svg%3E"); }
+
+/* Top bar: clicks pass through the gaps so the map can still be dragged */
+.top-bar { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; justify-content: space-between;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 12px; pointer-events: none; }
+h1 { font-size: clamp(1.6rem, 6vw, 3rem); font-weight: 400; text-shadow: 0 3px 0 #000, 0 0 18px #d3201f; }
+.icon-btn { pointer-events: auto; width: 50px; height: 50px; border-radius: 12px; border: 2px solid var(--stone);
+  background: rgb(20 6 9 / .85); cursor: pointer; transition: transform .2s, border-color .2s; }
+.icon-btn svg { width: 28px; height: 28px; fill: none; stroke: var(--bone); stroke-width: 2; }
+.icon-btn:hover { transform: scale(1.08); border-color: var(--ember); }
+
+/* Map */
+#map { position: fixed; inset: 0; overflow-x: auto; overflow-y: hidden; touch-action: pan-x;
+  cursor: grab; scrollbar-width: none; user-select: none; }
+#map::-webkit-scrollbar { display: none; }
+#map.dragging, #map.dragging .node { cursor: grabbing; }
+#world { position: relative; height: 100%; }
+#scenery { position: absolute; inset: 0; pointer-events: none; }
+
+/* Level nodes */
+.node { --size: 66px; position: absolute; width: var(--size); height: var(--size); translate: -50% -50%;
+  border-radius: 50%; border: 4px solid var(--stone); color: var(--bone); font: 1.7rem var(--font);
+  background: radial-gradient(circle at 35% 30%, #5a4d4b, #241719); box-shadow: 0 7px 0 #0d0406;
+  display: grid; place-content: center; justify-items: center; line-height: 1;
+  cursor: pointer; transition: scale .2s, filter .2s; }
+.node.boss { --size: 100px; font-size: 2.3rem; border-color: #b58a3b; border-width: 6px; }
+.node:hover { scale: 1.1; filter: brightness(1.2); }
+.node:focus-visible, .icon-btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+.node.locked { color: #9d9190; filter: saturate(.3) brightness(.85); }
+.node.locked:hover { scale: 1.04; }
+.node.completed { background: radial-gradient(circle at 35% 30%, #a3302b, #4c0b10); border-color: var(--bone); }
+.node.current { background: radial-gradient(circle at 35% 30%, #ff8b4d, #a51712); border-color: #ffd9a0;
+  scale: 1.15; animation: glow 2s ease-in-out infinite; }
+
+.crown { position: absolute; bottom: calc(100% - 4px); width: 46px; fill: #d6a743; stroke: #2a1205; }
+.lock { width: .65em; fill: currentColor; margin-top: 3px; }
+.stars { position: absolute; top: calc(100% + 8px); font-size: 1.1rem; color: #ffc14d; white-space: nowrap; text-shadow: 0 2px #000; }
+.shake { animation: shake .3s; }
+
+/* Fog */
+.fog { position: fixed; inset: 55% 0 0; z-index: 2; pointer-events: none; opacity: .22;
+  background: radial-gradient(ellipse 30% 25% at 25% 60%, #e8c9c9, transparent),
+              radial-gradient(ellipse 35% 20% at 75% 45%, #e8c9c9, transparent);
+  background-size: 900px 100%; animation: drift 40s linear infinite; }
+
+@keyframes drift { to { background-position: 900px 0; } }
+@keyframes glow { 0%, 100% { box-shadow: 0 7px 0 #0d0406, 0 0 12px var(--ember); }
+                  50% { box-shadow: 0 7px 0 #0d0406, 0 0 34px 8px var(--ember); } }
+@keyframes shake { 25% { translate: -58% -50%; } 75% { translate: -42% -50%; } }
+
+@media (max-height: 500px) {
+  .node { --size: 54px; font-size: 1.4rem; }
+  .node.boss { --size: 76px; font-size: 1.8rem; }
+  .crown { width: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, .fog, .node.current { animation: none; transition: none; }
+  .node.current { box-shadow: 0 0 24px 6px var(--ember); }
+}

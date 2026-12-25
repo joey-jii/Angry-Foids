@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slay Queens</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#040104;color:#e6dcc5;font-family:"Pirata One",Georgia,serif}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+nav{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:12px;align-items:center;pointer-events:none}
+nav a,nav button{pointer-events:auto;width:48px;height:48px;border:0;padding:0;background:none;cursor:pointer}
+nav img{width:100%}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<nav>
+  <a href="level-select.html" aria-label="Level select"><img src="../Interface/btn_level_select.png" alt=""></a>
+  <button id="restart" aria-label="Restart"><img src="../Interface/btn_restart.png" alt=""></button>
+  <span id="status" role="status"></span>
+</nav>
+<script src="../Scripts/vendor/matter.min.js"></script>
+<script src="../Scripts/config.js"></script>
+<script src="../Scripts/audio.js"></script>
+<script src="../Scripts/scenery.js"></script>
+<script src="../Scripts/particles.js"></script>
+<script src="../Scripts/levels.js"></script>
+<script>
+(() => {
+  const n = Math.min(50, Math.max(1, parseInt(new URLSearchParams(location.search).get('level'), 10) || 1));
+  window.__REQUESTED_LEVEL = n;
+  if (n === 1) {
+    document.write('<script src="../Levels/Level1.js"><\/script>');
+  }
+})();
+</script>
+<script src="../Scripts/physics.js"></script>
+<script src="../Scripts/powers.js"></script>
+<script src="../Scripts/results.js"></script>
+<script src="../Scripts/game.js"></script>
+</body>
+</html>
