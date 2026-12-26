@@ -11,7 +11,7 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100vh;min-height:100svh;overflow:hidden;background:#090003;color: #FFFF00;;font-family:Arial,sans-serif}
+body{min-height:100vh;min-height:100svh;overflow:hidden;background:#090003;color:#FFFF00;font-family:Arial,sans-serif}
 #background{position:fixed;inset:0;background:
  radial-gradient(ellipse 30% 75% at 17% 70%,rgba(255,45,45,.28),transparent 70%),
  radial-gradient(ellipse 30% 75% at 83% 70%,rgba(255,45,45,.28),transparent 70%),
@@ -26,16 +26,16 @@ body{min-height:100vh;min-height:100svh;overflow:hidden;background:#090003;color
 .left{left:3vw;height:74vh}
 .right{right:3vw;height:72vh;animation-delay:-2.5s}
 @keyframes float{50%{transform:translateY(-10px)}}
-.center{position:absolute;z-index:2;left:50%;top:58%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:28px}
+.center{position:absolute;z-index:2;left:50%;top:72%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:28px}
 button{cursor:pointer;color:#fff;transition:transform .2s,box-shadow .2s}
 button:hover{transform:scale(1.06)}
 button:focus-visible{outline:3px solid #fff;outline-offset:5px}
-.play{min-width:260px;padding:14px 40px;border-radius:60px;border:3px solid #ff7a7a;background:linear-gradient(#e51b23,#6b0006);font:400 52px 'Creepster',cursive;letter-spacing:.14em;box-shadow:0 7px 0 #350003,0 0 40px rgba(255,0,0,.55)}
+.play{min-width:180px;padding:9px 28px;border-radius:60px;border:3px solid #ff7a7a;background:linear-gradient(#e51b23,#6b0006);font:400 34px 'Creepster',cursive;letter-spacing:.14em;box-shadow:0 7px 0 #350003,0 0 40px rgba(255,0,0,.55)}
 
 @media (max-aspect-ratio:4/5){
  .title{top:22vh;font-size:15vw;line-height:1.05}
- .center{top:36%;gap:16px}
- .play{min-width:210px;font-size:40px}
+ .center{top:46%;gap:16px}
+ .play{min-width:150px;font-size:28px}
  .left,.right{width:48vw;height:46vh;bottom:2vh}
  .left{left:1vw}.right{right:1vw}
 }
@@ -101,6 +101,5 @@ window.location.href="level-select.html";
 }
 
 </script>
-s
 </body>
 </html>
