@@ -18,7 +18,6 @@
     <button class="icon-btn" id="homeBtn" aria-label="Home">
       <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M6 10v10h4v-6h4v6h4V10"/></svg>
     </button>
-    <h1>Level Select</h1>
     <button class="icon-btn" id="settingsBtn" aria-label="Settings">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>
     </button>
@@ -86,8 +85,8 @@
 
     .horror-quote {
       position: absolute;
-      /* Position it just below the Level Select heading. */
-      top: calc(env(safe-area-inset-top, 0px) + 4.75rem);
+      /* Compact placement near the top of the screen. */
+      top: calc(env(safe-area-inset-top, 0px) + 2.8rem);
       left: 0;
       right: 0;
       width: auto;
@@ -96,7 +95,7 @@
       translate: 0 0;
       color: #e8d5d5;
       font-family: "Pirata One", Georgia, serif;
-      font-size: clamp(2.35rem, 6.4vw, 6.4rem);
+      font-size: clamp(1.35rem, 3.6vw, 3.4rem);
       line-height: 1;
       letter-spacing: .075em;
       text-align: center;
@@ -143,8 +142,8 @@
         bottom: 1vh;
       }
       .horror-quote {
-        top: calc(env(safe-area-inset-top, 0px) + 4.5rem);
-        font-size: clamp(2rem, 9vw, 3.6rem);
+        top: calc(env(safe-area-inset-top, 0px) + 2.8rem);
+        font-size: clamp(1.25rem, 5vw, 2.3rem);
         white-space: normal;
       }
     }
